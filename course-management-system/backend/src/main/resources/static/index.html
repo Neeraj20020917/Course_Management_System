@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Course Management</title>
+</head>
+<body>
+<h2>Add Course</h2>
+<input id="title" placeholder="Title">
+<input id="inst" placeholder="Instructor">
+<input id="dur" placeholder="Duration">
+<button onclick="addCourse()">Add Course</button>
+
+<h2>Course List</h2>
+<ul id="courseList"></ul>
+
+<script>
+const API = "/courses";
+
+async function loadCourses(){
+ const res = await fetch(API);
+ const data = await res.json();
+ document.getElementById("courseList").innerHTML =
+  data.map(c => `<li>${c.title} - ${c.instructor} (${c.duration})</li>`).join("");
+}
+
+async function addCourse(){
+ await fetch(API, {
+  method: "POST",
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({
+   title: title.value,
+   instructor: inst.value,
+   duration: dur.value
+  })
+ });
+ loadCourses();
+}
+
+loadCourses();
+</script>
+</body>
+</html>
